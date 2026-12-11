@@ -3,23 +3,160 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Private, local AI career guidance powered by Ollama on your computer." />
-    <meta name="theme-color" content="#635bff" />
+    <meta name="description" content="Pathfinder AI matches your interests and strengths to career paths and gives you a practical 30-day plan." />
+    <meta name="theme-color" content="#14344a" />
     <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/static/styles.css" />
-    <title>Pathfinder AI — Local career guidance</title>
+    <title>Pathfinder AI — Career guidance for students</title>
   </head>
   <body>
-    <div class="wrap">
-      <header><a class="brand" href="#top"><span class="mark">✦</span>pathfinder</a><span class="local" id="local-status">● Checking local AI…</span></header>
-      <main id="top">
-        <section class="hero"><div><span class="kicker">LOCAL AI CAREER GUIDANCE</span><h1>Find a direction that feels <em>like you.</em></h1><p>Turn your education, strengths, and goals into a practical career starting plan—privately, using AI running on your own computer.</p><button class="start-button" id="start-button" type="button">Start my plan <span>↓</span></button><div class="stat-row"><span><b id="path-count">14</b>career paths</span><span><b>Private</b>local AI first</span><span><b>Always on</b>works offline</span><span><b>Practical</b>30-day plan</span></div></div><div class="hero-art" aria-hidden="true"><div class="orbit one"></div><div class="orbit two"></div><div class="spark">✦</div><div class="card one"><small>YOUR STRENGTHS</small><strong>Build on what works</strong></div><div class="card two"><small>NEXT CHAPTER</small><strong>Clear first steps →</strong></div></div></section>
-        <section class="panel" id="planner"><form class="form-card" id="guide-form" novalidate><h2>Tell Pathfinder about you</h2><p class="sub">The more specific you are, the more useful your local plan will be.</p><div class="grid"><label>Your name<input name="name" placeholder="e.g. Asha" required minlength="2" maxlength="60" /></label><label>Education or background<input name="education" placeholder="e.g. BCA student, final year" required minlength="2" maxlength="160" /></label><label class="full">What interests you?<textarea name="interests" placeholder="e.g. design, solving problems, helping people" required minlength="2" maxlength="240"></textarea><small class="counter" data-for="interests">0 / 240</small></label><label>Strengths<textarea name="strengths" placeholder="e.g. communication, Excel, creativity" required minlength="2" maxlength="240"></textarea><small class="counter" data-for="strengths">0 / 240</small></label><label>Career goal<textarea name="goals" placeholder="e.g. find a remote entry-level role" required minlength="2" maxlength="240"></textarea><small class="counter" data-for="goals">0 / 240</small></label><label>Time you can invest<select name="time_available"><option>4–6 hours per week</option><option>7–12 hours per week</option><option>More than 12 hours per week</option></select></label><label>Guidance language<select name="language"><option value="en">English</option><option value="hi">Hindi (हिंदी)</option></select></label><label class="full">Guidance mode<select name="mode" id="mode"><option value="fast">Fast — local model</option><option value="thoughtful">Thoughtful — local model</option><option value="offline">Offline — built-in engine (instant)</option></select><small id="model-help">Loading available local models…</small></label></div><button class="button" id="submit" type="submit">Create my local career plan <span>→</span></button><p class="loading" id="loading" aria-live="polite"></p><p class="error" id="error" role="alert"></p></form><aside class="side-card"><span class="kicker">WHY LOCAL?</span><h3>Your details stay with you.</h3><p>Pathfinder first matches you against a curated career knowledge base, then asks an AI model running on this computer to write a personalised plan. If the AI is unavailable, a built-in engine still gives you a plan.</p><ul><li>Explainable career match scores</li><li>A realistic 30-day action plan</li><li>Skills to build + free learning resources</li><li>English and Hindi guidance</li></ul><p class="privacy">Career guidance is exploratory—not a guarantee of job outcomes. Use it to choose your next experiment.</p></aside></section>
-        <section class="result" id="result" aria-live="polite"><div class="result-top"><span class="result-badge">YOUR CAREER DIRECTION</span><span class="model" id="model"></span></div><p class="notice" id="notice" hidden></p><h2 id="headline" tabindex="-1"></h2><p id="summary"></p><div class="matches"><h3>Your career matches</h3><div id="matches"></div></div><div class="result-grid"><div><h3>Good-fit roles</h3><ul id="roles"></ul></div><div><h3>Your first 30 days</h3><ul id="days"></ul></div><div><h3>Skills to build</h3><ul id="skills"></ul></div></div><p class="next" id="next"></p><div class="resources"><h3>Free resources to start with</h3><ul id="resources"></ul></div><div class="result-actions"><button type="button" class="outline-button" id="copy">Copy plan</button><button type="button" class="outline-button" id="print">Print / save PDF</button><button type="button" class="outline-button" id="download">Download .txt</button><button type="button" class="outline-button" id="regenerate">Regenerate</button></div></section>
-        <section class="explore" id="explore"><span class="kicker">EXPLORE</span><h2>Career paths Pathfinder knows</h2><p class="sub">The curated knowledge base used to ground the AI and explain your matches.</p><div class="explore-grid" id="explore-grid"></div></section>
-      </main>
-      <footer>Pathfinder AI · hybrid local AI career guidance · Guidance is exploratory, not a guarantee of outcomes.</footer>
-    </div>
+    <a class="skip" href="#planner">Skip to the planner</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Pathfinder AI home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="25" r="3.2"/><path d="M7 25c4-1 5-6 9-7s6-5 9-9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 4.2"/><path d="M25 4l2.2 5.2L22 11z"/></svg>
+          <span>Pathfinder<span class="brand-ai">AI</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="#explore">Career paths</a>
+          <a class="nav-cta" href="#planner">Get my plan</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero container">
+        <div class="hero-copy">
+          <h1>Plan your next career move, one clear step at a time.</h1>
+          <p class="lede">Tell Pathfinder what you study, what you enjoy and what you are good at. It matches you to career paths, explains why, and gives you a realistic plan for the next 30 days.</p>
+          <div class="hero-actions">
+            <button class="button" id="start-button" type="button">Start my plan</button>
+            <a class="text-link" href="#explore">Browse <span id="path-count">14</span> career paths</a>
+          </div>
+          <dl class="facts">
+            <div><dt>Matches you can check</dt><dd>Every score shows the reason behind it</dd></div>
+            <div><dt>Free resources</dt><dd>NPTEL, SWAYAM, Kaggle and more</dd></div>
+            <div><dt>English and Hindi</dt><dd>Guidance in the language you prefer</dd></div>
+          </dl>
+        </div>
+
+        <figure class="route-map" aria-label="Illustration: a route from where you are today to possible careers">
+          <svg viewBox="0 0 520 460" role="img" aria-hidden="true">
+            <g class="contours">
+              <path d="M-20 380c70-30 120-10 170-40s70-90 140-100 120 30 250-20"/>
+              <path d="M-20 340c80-30 110-20 160-50s60-80 140-96 130 30 260-24"/>
+              <path d="M-20 300c70-26 110-26 150-56s60-70 140-90 140 26 270-28"/>
+              <path d="M-20 420c90-20 150 0 210-26s90-80 170-80 110 20 180-6"/>
+              <path d="M60 120c40-30 90-40 130-20s60 60 30 90-90 30-130 10-60-50-30-80z"/>
+              <path d="M84 128c30-20 66-26 94-12s40 42 18 62-64 20-92 6-42-36-20-56z"/>
+              <path d="M330 330c30-26 80-30 110-6s20 64-20 76-90 0-100-26 0-30 10-44z"/>
+            </g>
+            <path class="route" d="M70 400C130 380 150 330 200 312S300 300 318 250 300 170 350 140 430 110 452 70"/>
+            <path class="route branch" d="M318 250C350 240 400 250 440 230"/>
+            <path class="route branch" d="M200 312C180 270 150 250 118 214"/>
+            <g class="here"><circle cx="70" cy="400" r="16" class="here-halo"/><circle cx="70" cy="400" r="7"/></g>
+            <text x="92" y="422" class="map-label strong">You are here</text>
+            <g class="waypoint"><circle cx="452" cy="70" r="7"/></g>
+            <text x="300" y="58" class="map-label">AI &amp; Machine Learning</text>
+            <g class="waypoint alt"><circle cx="440" cy="230" r="6"/></g>
+            <text x="356" y="268" class="map-label">Data Analytics</text>
+            <g class="waypoint alt"><circle cx="118" cy="214" r="6"/></g>
+            <text x="40" y="196" class="map-label">UI/UX Design</text>
+            <g class="step"><circle cx="200" cy="312" r="4"/><circle cx="318" cy="250" r="4"/><circle cx="350" cy="140" r="4"/></g>
+          </svg>
+          <figcaption>Your matches, mapped from where you are today.</figcaption>
+        </figure>
+      </section>
+
+      <section class="how" id="how" aria-labelledby="how-title">
+        <div class="container">
+          <h2 id="how-title">How it works</h2>
+          <ol class="steps">
+            <li><h3>Tell us about you</h3><p>Your course, interests, strengths, goal and the time you can give each week.</p></li>
+            <li><h3>See your best matches</h3><p>Your top three career paths from 14, each with a match score and the reason for it.</p></li>
+            <li><h3>Follow a 30-day plan</h3><p>Suitable roles, four concrete actions, skills to build and free courses to start with.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="planner container" id="planner" aria-labelledby="form-title">
+        <form class="form-card" id="guide-form" novalidate>
+          <h2 id="form-title">Tell Pathfinder about you</h2>
+          <p class="sub">Specific answers give a more useful plan. Your answers are saved only in this browser.</p>
+          <div class="grid">
+            <label>Your name<input name="name" placeholder="e.g. Asha" autocomplete="given-name" required minlength="2" maxlength="60" /></label>
+            <label>Education or background<input name="education" placeholder="e.g. BCA student, final year" required minlength="2" maxlength="160" /></label>
+            <label class="full">What interests you?<textarea name="interests" placeholder="e.g. design, solving problems, helping people" required minlength="2" maxlength="240"></textarea><small class="counter" data-for="interests">0 / 240</small></label>
+            <label>Your strengths<textarea name="strengths" placeholder="e.g. communication, Excel, creativity" required minlength="2" maxlength="240"></textarea><small class="counter" data-for="strengths">0 / 240</small></label>
+            <label>Your career goal<textarea name="goals" placeholder="e.g. an entry-level remote role" required minlength="2" maxlength="240"></textarea><small class="counter" data-for="goals">0 / 240</small></label>
+            <label>Time you can give<select name="time_available"><option>4–6 hours per week</option><option>7–12 hours per week</option><option>More than 12 hours per week</option></select></label>
+            <label>Language<select name="language"><option value="en">English</option><option value="hi">Hindi (हिंदी)</option></select></label>
+            <label class="full">Type of plan<select name="mode" id="mode"><option value="offline">Quick plan — built-in engine, instant</option></select><small id="model-help">Checking which plan types are available…</small></label>
+          </div>
+          <button class="button wide" id="submit" type="submit">Create my career plan</button>
+          <p class="loading" id="loading" aria-live="polite"></p>
+          <p class="error" id="error" role="alert"></p>
+        </form>
+
+        <aside class="side-card" aria-label="What you get">
+          <h3>What your plan includes</h3>
+          <ul class="checks">
+            <li>Top three career matches with the reasons behind them</li>
+            <li>Three to four entry-level roles to aim for</li>
+            <li>Four concrete actions for your first 30 days</li>
+            <li>Skills to build and free courses to start with</li>
+          </ul>
+          <div class="side-note">
+            <h4>How Pathfinder decides</h4>
+            <p>Your answers are first matched against a curated knowledge base of 14 career paths in India. An AI model then writes your plan using those matches, so its advice stays relevant. If the AI is unavailable, the built-in engine still gives you a complete plan.</p>
+          </div>
+          <p class="disclaimer">Guidance is a starting point for exploring, not a promise of a job.</p>
+        </aside>
+      </section>
+
+      <section class="result container" id="result" aria-live="polite">
+        <div class="result-head">
+          <p class="result-label">Your career plan</p>
+          <p class="model" id="model"></p>
+        </div>
+        <p class="notice" id="notice" hidden></p>
+        <h2 id="headline" tabindex="-1"></h2>
+        <p class="summary" id="summary"></p>
+        <div class="matches"><h3>Your best matches</h3><div id="matches"></div></div>
+        <div class="result-grid">
+          <div><h3>Roles to aim for</h3><ul id="roles"></ul></div>
+          <div class="days-col"><h3>Your first 30 days</h3><ol id="days"></ol></div>
+          <div><h3>Skills to build</h3><ul id="skills"></ul></div>
+        </div>
+        <p class="next" id="next"></p>
+        <div class="resources"><h3>Free courses to start with</h3><ul id="resources"></ul></div>
+        <div class="result-actions">
+          <button type="button" class="outline-button" id="copy">Copy plan</button>
+          <button type="button" class="outline-button" id="download">Download as text</button>
+          <button type="button" class="outline-button" id="print">Print or save as PDF</button>
+          <button type="button" class="outline-button" id="regenerate">Create a new version</button>
+        </div>
+      </section>
+
+      <section class="explore" id="explore" aria-labelledby="explore-title">
+        <div class="container">
+          <h2 id="explore-title">Career paths Pathfinder knows</h2>
+          <p class="sub">Each path lists typical entry roles, how people usually get in, and where to start learning for free.</p>
+          <div class="explore-grid" id="explore-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p><strong>Pathfinder AI</strong> is a B.Tech AI &amp; ML major project, Oriental College of Technology, Bhopal.</p>
+        <p>Career guidance is exploratory and does not guarantee job outcomes.</p>
+      </div>
+    </footer>
     <script src="/static/app.js" defer></script>
   </body>
 </html>
