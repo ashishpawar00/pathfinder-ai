@@ -174,7 +174,7 @@ async function checkLocalModels() {
     offline.value = "offline";
     offline.textContent = "Quick plan (instant)";
     options.push(offline);
-    const previous = savedMode || mode.value;
+    const previous = savedMode;  // only keep a choice the visitor made; otherwise default to the best available plan
     mode.replaceChildren(...options);
     const firstEnabled = options.find((option) => !option.disabled);
     mode.value = options.some((option) => option.value === previous && !option.disabled) ? previous : firstEnabled.value;
