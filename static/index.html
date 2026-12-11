@@ -127,11 +127,21 @@
         <h2 id="headline" tabindex="-1"></h2>
         <p class="summary" id="summary"></p>
         <div class="matches"><h3>Your best matches</h3><div id="matches"></div></div>
-        <div class="result-grid">
-          <div><h3>Roles to aim for</h3><ul id="roles"></ul></div>
-          <div class="days-col"><h3>Your first 30 days</h3><ol id="days"></ol></div>
-          <div><h3>Skills to build</h3><ul id="skills"></ul></div>
+        <section class="viz viz-route" aria-labelledby="route-title">
+          <h3 id="route-title">Your 30-day route</h3>
+          <div id="route-viz"></div>
+        </section>
+        <div class="viz-row">
+          <section class="viz" aria-labelledby="week-title">
+            <h3 id="week-title">Your week, planned</h3>
+            <div id="week-viz"></div>
+          </section>
+          <section class="viz" aria-labelledby="skills-title">
+            <h3 id="skills-title">Skills: where you stand</h3>
+            <div id="skills-viz"></div>
+          </section>
         </div>
+        <div class="roles-block"><h3>Roles to aim for</h3><ul class="role-chips" id="roles"></ul></div>
         <p class="next" id="next"></p>
         <div class="resources"><h3>Free courses to start with</h3><ul id="resources"></ul></div>
         <div class="result-actions">
@@ -158,6 +168,7 @@
         <p>Career guidance is exploratory and does not guarantee job outcomes.</p>
       </div>
     </footer>
+    <script src="/static/visuals.js" defer></script>
     <script src="/static/app.js" defer></script>
   </body>
 </html>

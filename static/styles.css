@@ -148,6 +148,75 @@ input:user-invalid, textarea:user-invalid { border-color: var(--danger); }
 .resources a:hover, .explore-card a:hover { border-color: var(--trail); color: var(--trail-dark); }
 .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
 
+
+/* Plan visuals */
+.viz { margin-top: 28px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); }
+.viz-note { margin-top: 14px; color: var(--ink-soft); font-size: .84rem; }
+
+.route-steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: .75fr repeat(4, 1fr) .85fr; gap: 14px; position: relative; }
+.route-steps::before { content: ""; position: absolute; top: 15px; left: 16px; right: 16px; border-top: 3px dotted var(--trail); }
+.route-node { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.route-dot { position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 3px solid var(--trail); color: var(--trail-dark); font: 700 .9rem/1 var(--display); margin-bottom: 8px; }
+.route-node.start .route-dot { background: var(--here); border-color: #fbe3b8; box-shadow: 0 0 0 5px rgba(227,161,59,.22); }
+.route-node.goal .route-dot { background: var(--trail); border-color: var(--trail); }
+.route-node.goal .route-dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); }
+.route-node strong { font: 650 .95rem/1.25 var(--display); }
+.route-node small { color: var(--ink-soft); font-size: .8rem; line-height: 1.4; }
+.route-node p { font-size: .86rem; line-height: 1.45; color: var(--ink); }
+.route-node.week { background: var(--mist); border-radius: var(--radius); padding: 0 12px 12px; margin-top: 0; }
+.route-node.week .route-dot { margin-left: -12px; }
+.route-node.goal strong { color: var(--trail-dark); }
+.route-alt { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--ink-soft); }
+.route-alt b { color: var(--ink); font-weight: 600; }
+
+.viz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.viz-row .viz { margin-top: 20px; }
+.week-bar { display: flex; height: 44px; border-radius: 8px; overflow: hidden; margin-top: 8px; gap: 2px; }
+.week-bar .seg { display: flex; align-items: center; justify-content: center; min-width: 38px; color: #fff; }
+.week-bar .seg b { font: 700 .82rem/1 var(--display); }
+.seg.learn, .swatch.learn { background: var(--trail); }
+.seg.build, .swatch.build { background: #4f9e93; }
+.seg.apply, .swatch.apply { background: var(--here); }
+.seg.network, .swatch.network { background: var(--ink-soft); }
+.week-legend { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.week-legend li { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; font-size: .9rem; }
+.swatch { width: 14px; height: 14px; border-radius: 4px; display: block; }
+.week-legend b { font-family: var(--display); font-weight: 650; }
+
+.skills-wrap { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; margin-top: 8px; }
+.skill-ring { width: 120px; height: 120px; }
+.ring-track { fill: none; stroke: #dfe7e3; stroke-width: 12; }
+.ring-fill { fill: none; stroke: var(--trail); stroke-width: 12; stroke-linecap: round; transition: stroke-dasharray .9s ease; }
+.ring-num { font: 700 26px var(--display); fill: var(--ink); text-anchor: middle; }
+.ring-cap { font: 500 12px var(--body); fill: var(--ink-soft); text-anchor: middle; }
+.skill-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.skill-list li { display: grid; grid-template-columns: 16px 1fr; column-gap: 10px; align-items: start; font-size: .9rem; line-height: 1.35; }
+.skill-list li i { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid #9cc5bd; margin-top: 2px; }
+.skill-list li.started i { background: var(--trail); border-color: var(--trail); }
+.skill-list small { grid-column: 2; color: var(--ink-soft); font-size: .76rem; }
+.skill-list li.started small { color: var(--trail-dark); font-weight: 600; }
+
+.roles-block { margin-top: 28px; }
+.role-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.role-chips li { padding: 9px 14px; border-radius: 999px; background: var(--trail-tint); color: var(--trail-dark); font-weight: 600; font-size: .9rem; }
+
+@media (max-width: 960px) {
+  .route-steps { grid-template-columns: 1fr; gap: 0; }
+  .route-steps::before { top: 16px; bottom: 16px; left: 15px; right: auto; border-top: 0; border-left: 3px dotted var(--trail); }
+  .route-node { display: grid; grid-template-columns: 32px 1fr; column-gap: 14px; padding: 0 0 18px; }
+  .route-node .route-dot { grid-row: span 2; margin: 0; }
+  .route-node p, .route-node small { grid-column: 2; }
+  .route-node.week { background: none; padding: 0 0 18px; }
+  .route-node.week .route-dot { margin-left: 0; }
+  .route-node.week p { background: var(--mist); border-radius: var(--radius); padding: 10px 12px; margin-top: 4px; }
+  .viz-row { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 640px) {
+  .viz { padding: 18px 16px; }
+  .skills-wrap { grid-template-columns: 1fr; justify-items: center; }
+  .skill-list { justify-self: stretch; }
+}
+
 /* Explore */
 .explore { background: var(--mist); border-top: 1px solid var(--line); padding: 72px 0; margin-top: 40px; }
 .explore h2 { font-size: 1.9rem; font-weight: 700; }
@@ -233,5 +302,6 @@ input:user-invalid, textarea:user-invalid { border-color: var(--danger); }
 @media print {
   .site-header, .hero, .how, .planner, .explore, .result-actions, .site-footer, .skip { display: none !important; }
   .result { display: block !important; border: 0; padding: 0; margin: 0; }
-  .bar span, .matches, .next { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .bar span, .matches, .next, .viz, .week-bar, .route-dot, .role-chips li { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .viz, .matches { break-inside: avoid; }
 }

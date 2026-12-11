@@ -28,6 +28,7 @@ function errorText(body) {
 }
 
 let lastPlan = null;
+let lastData = null;
 const sourceText = { local: "AI on this computer", cloud: "Cloud AI", offline: "Built-in engine" };
 
 function renderMeta(body) {
@@ -96,6 +97,14 @@ function planText() {
     ``,
     `SKILLS TO BUILD`, list(lastPlan.skills_to_build),
     ``,
+    ...(lastData && window.PathfinderVisuals ? [
+      `YOUR WEEK (${window.PathfinderVisuals.weekSplit(lastData.time_available).total} hours)`,
+      ...window.PathfinderVisuals.weekSplit(lastData.time_available).parts.map((p) => `  - ${p.label}: ${p.hours} h`),
+      ``,
+      `SKILLS: WHERE YOU STAND`,
+      ...window.PathfinderVisuals.skillStatus(lastPlan.skills_to_build, lastData).map((s) => `  - ${s.skill}: ${s.started ? "started" : "to learn"}`),
+      ``,
+    ] : []),
     `NEXT STEP: ${lastPlan.next_step}`,
     ``,
     `FREE RESOURCES`,
@@ -230,7 +239,9 @@ async function createPlan() {
     document.querySelector("#summary").textContent = body.profile_summary;
     renderMeta(body);
     renderMatches(body.career_matches || []);
-    fill("roles", body.best_fit_roles); fill("days", body.first_30_days); fill("skills", body.skills_to_build);
+    fill("roles", body.best_fit_roles);
+    lastData = data;
+    if (window.PathfinderVisuals) window.PathfinderVisuals.render(body, data);
     document.querySelector("#next").textContent = body.next_step;
     lastPlan = body;
     result.classList.add("show");
