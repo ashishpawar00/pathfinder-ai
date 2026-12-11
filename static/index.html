@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Pathfinder AI matches your interests and strengths to career paths and gives you a practical 30-day plan." />
     <meta name="theme-color" content="#14344a" />
     <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
@@ -95,7 +95,7 @@
             <label>Your career goal<textarea name="goals" placeholder="e.g. an entry-level remote role" required minlength="2" maxlength="240"></textarea><small class="counter" data-for="goals">0 / 240</small></label>
             <label>Time you can give<select name="time_available"><option>4–6 hours per week</option><option>7–12 hours per week</option><option>More than 12 hours per week</option></select></label>
             <label>Language<select name="language"><option value="en">English</option><option value="hi">Hindi (हिंदी)</option></select></label>
-            <label class="full">Type of plan<select name="mode" id="mode"><option value="offline">Quick plan — built-in engine, instant</option></select><small id="model-help">Checking which plan types are available…</small></label>
+            <label class="full">Type of plan<select name="mode" id="mode"><option value="offline">Quick plan (instant)</option></select><small id="model-help">Checking which plan types are available…</small></label>
           </div>
           <button class="button wide" id="submit" type="submit">Create my career plan</button>
           <p class="loading" id="loading" aria-live="polite"></p>
@@ -147,6 +147,7 @@
           <h2 id="explore-title">Career paths Pathfinder knows</h2>
           <p class="sub">Each path lists typical entry roles, how people usually get in, and where to start learning for free.</p>
           <div class="explore-grid" id="explore-grid"></div>
+          <p class="swipe-hint">Swipe sideways to see all career paths.</p>
         </div>
       </section>
     </main>

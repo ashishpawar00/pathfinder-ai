@@ -35,7 +35,7 @@ function renderMeta(body) {
   const badge = document.createElement("span");
   badge.className = `source ${body.source}`;
   badge.textContent = sourceText[body.source] || body.source;
-  const seconds = body.elapsed_ms ? `, ${(body.elapsed_ms / 1000).toFixed(1)}s` : "";
+  const seconds = body.elapsed_ms >= 100 ? `, ${(body.elapsed_ms / 1000).toFixed(1)}s` : "";
   modelEl.replaceChildren(badge, document.createTextNode(` ${body.model}${seconds}`));
   const notice = document.querySelector("#notice");
   notice.textContent = body.notice || "";
@@ -160,19 +160,19 @@ async function checkLocalModels() {
     const options = body.hosted ? [] : Object.entries(body.models).map(([key, model]) => {
       const option = document.createElement("option");
       option.value = key;
-      option.textContent = `${key === "fast" ? "Fast plan" : "Detailed plan"} — AI on this computer (${model})`;
+      option.textContent = key === "fast" ? "Fast AI plan (this computer)" : "Detailed AI plan (this computer)";
       option.disabled = !body.ollama_online || !body.available_models.includes(model);
       return option;
     });
     if (body.deepseek_configured) {
       const option = document.createElement("option");
       option.value = "deepseek";
-      option.textContent = "AI-written plan (DeepSeek cloud)";
+      option.textContent = "AI-written plan (cloud)";
       options.push(option);
     }
     const offline = document.createElement("option");
     offline.value = "offline";
-    offline.textContent = "Quick plan — built-in engine, instant";
+    offline.textContent = "Quick plan (instant)";
     options.push(offline);
     const previous = savedMode || mode.value;
     mode.replaceChildren(...options);
